@@ -1,15 +1,16 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Button } from '~/ui/Button';
 
 export const Route = createFileRoute('/')({
   component: Home,
-  loader: () => `$&quot`
+  ssr: false
 })
 
 
 function Home() {
-  const data = Route.useLoaderData();
   return (
-    <div className="p-2" dangerouslySetInnerHTML={{ __html: data }}>
+    <div>
+      <Button />
     </div>
   )
 }
